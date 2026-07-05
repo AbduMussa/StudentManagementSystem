@@ -1,0 +1,60 @@
+﻿@model StudentManagement.Domain.Models.Student
+
+@{
+    ViewData["Title"] = "Student Details";
+}
+
+<div class="container mt-4">
+
+    <h2>@Model.FullName</h2>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <p>
+                <strong>Student Number:</strong>
+                @Model.StudentNumber
+            </p>
+            <p>
+                <strong>Department:</strong>
+                @Model.Department
+            </p>
+            <p>
+                <strong>GPA:</strong>
+                @if (Model.Grades != null && Model.Grades.Any())
+                {
+                    var gpa = Model.Grades.Average(g => g.Score);
+                    @gpa.ToString("F2")
+                }
+                else
+                {
+                    <span>No grades yet</span>
+                }
+            </p>
+        </div>
+    </div>
+
+    <!-- Grades Table -->
+    <h4>Grades</h4>
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Course</th>
+                <th>Score</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var grade in Model.Grades)
+            {
+                <tr>
+                    <td>@grade.CourseName</td>
+                    <td>@grade.Score</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        ← Back to List
+    </a>
+
+</div>
